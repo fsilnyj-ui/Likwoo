@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Дукора и Дукорский маентак | Древнерусское наследие</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2b221a; /* глубокий землистый фон, как старый пергамент */
+            font-family: 'Inter', 'Times New Roman', 'Georgia', serif;
+            color: #3e2c1f;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        /* Основной контейнер в стиле древнего свитка */
+        .manuscript {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #fef7e0;
+            background-image: radial-gradient(circle at 25% 40%, rgba(210, 180, 140, 0.08) 2%, transparent 2.5%),
+                              radial-gradient(circle at 70% 85%, rgba(160, 120, 70, 0.06) 1.8%, transparent 2%);
+            background-size: 48px 48px, 32px 32px;
+            border-radius: 32px 24px 48px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 245, 215, 0.8);
+            position: relative;
+            padding: 2rem 2rem 3rem;
+            transition: all 0.2s;
+        }
+
+        /* Декоративные уголки в стиле древних рукописей */
+        .manuscript::before {
+            content: "⸙";
+            font-size: 4rem;
+            color: #b87c4f;
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            opacity: 0.35;
+            font-family: serif;
+            transform: rotate(-5deg);
+            pointer-events: none;
+        }
+
+        .manuscript::after {
+            content: "☦";
+            font-size: 3.8rem;
+            color: #b87c4f;
+            position: absolute;
+            bottom: 1rem;
+            right: 1.5rem;
+            opacity: 0.3;
+            font-family: serif;
+            pointer-events: none;
+            transform: rotate(3deg);
+        }
+
+        /* Заголовки как в летописи */
+        h1 {
+            font-size: 3.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: #5a3a28;
+            text-shadow: 2px 2px 0 rgba(180, 130, 80, 0.2);
+            font-family: 'Inter', 'Georgia', serif;
+            border-bottom: 2px solid #d9b48b;
+            display: inline-block;
+            width: auto;
+            padding-bottom: 0.25em;
+        }
+
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .podpis {
+            text-align: center;
+            font-style: italic;
+            color: #8b694a;
+            font-size: 1rem;
+            margin-top: 0.25rem;
+            letter-spacing: 1px;
+            border-top: 1px dashed #d9b48b;
+            display: inline-block;
+            padding-top: 0.4rem;
+        }
+
+        /* орнаментальные разделители */
+        .ornament {
+            text-align: center;
+            font-size: 1.6rem;
+            letter-spacing: 12px;
+            color: #c29263;
+            margin: 1.5rem 0;
+            font-weight: normal;
+            opacity: 0.7;
+        }
+
+        /* стиль для буквицы */
+        .dropcap {
+            font-size: 3.2rem;
+            font-weight: 700;
+            float: left;
+            line-height: 0.85;
+            margin-right: 0.5rem;
+            margin-bottom: 0.2rem;
+            color: #9b5e2c;
+            font-family: 'Times New Roman', serif;
+            text-shadow: 1px 1px 0 #e9cfaa;
+        }
+
+        /* колонки и сетка в духе древних столбцов */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .chronicle-card {
+            background: #fff9ef;
+            padding: 1.5rem;
+            border-radius: 24px 12px 24px 12px;
+            box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.08), inset 0 1px 0 #fff6e6;
+            border: 1px solid #ecd9bd;
+            transition: transform 0.2s ease;
+        }
+
+        .chronicle-card:hover {
+            transform: translateY(-4px);
+            background: #fffcf5;
+            border-color: #cfaa81;
+        }
+
+        .card-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            border-left: 5px solid #b87c4f;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+            color: #4a2f1e;
+        }
+
+        .card-text {
+            font-size: 1rem;
+            color: #3f2c1c;
+            text-align: justify;
+        }
+
+        /* галерея в виде миниатюр-таблеток */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            background: #f3ebd8;
+            border-radius: 20px;
+            padding: 0.8rem 1rem 0.6rem 1rem;
+            width: 160px;
+            text-align: center;
+            border-bottom: 3px solid #ca9a6e;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #5d3c22;
+            backdrop-filter: blur(2px);
+        }
+
+        .gallery-item i {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #b57c48;
+        }
+
+        /* цитата как из старинного свитка */
+        .quote {
+            background: #eaddc8;
+            padding: 1.8rem;
+            border-radius: 60px 20px 60px 20px;
+            font-style: italic;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 2rem 0;
+            border-left: 6px solid #b87c4f;
+            border-right: 2px solid #cfaa81;
+            color: #2e241b;
+            font-weight: 500;
+            box-shadow: inset 0 0 0 1px #fcf3e2, 0 8px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        /* таблица в летописном стиле (хронология) */
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .timeline-table th, .timeline-table td {
+            border: 1px solid #d4bc97;
+            padding: 0.75rem;
+            text-align: left;
+            vertical-align: top;
+            background: rgba(255, 248, 235, 0.7);
+        }
+
+        .timeline-table th {
+            background: #e5d2bb;
+            font-weight: 700;
+            color: #3b2a1b;
+            font-size: 1rem;
+        }
+
+        /* кнопка или символ в стиле бересты */
+        .button-rus {
+            display: inline-block;
+            background: #dbbc97;
+            color: #2c1f13;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1px solid #aa7b50;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .button-rus:hover {
+            background: #c7a06e;
+            color: #1f160e;
+            border-color: #8b5e3a;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid #dcc8ac;
+            padding-top: 1.5rem;
+            color: #7b5a3e;
+        }
+
+        @media (max-width: 680px) {
+            .manuscript {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .card-title {
+                font-size: 1.4rem;
+            }
+            .quote {
+                font-size: 1rem;
+            }
+        }
+
+        /* стилизация списков */
+        ul.star-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul.star-list li {
+            padding-left: 1.8rem;
+            position: relative;
+            margin-bottom: 0.4rem;
+        }
+        ul.star-list li::before {
+            content: "✦";
+            color: #b87c4f;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="manuscript">
+    <div class="title-wrapper">
+        <h1>Дукора · Дукорский маентак</h1>
+        <div class="podpis">земли древние, память веков незыблемая</div>
+    </div>
+    <div class="ornament">⸚  ꙋ  ⸚  ꙋ  ⸚</div>
+
+    <!-- вступительная часть с буквицей -->
+    <div style="margin-bottom: 1.8rem;">
+        <span class="dropcap">Д</span><span style="font-weight: 500;">укора &mdash; жемчужина белорусского Поднепровья, место, где время сплело воедино языческие курганы, шляхетские традиции и дыхание старинных парков. Дукорский маентак (маёнтак) — усадебно-парковый комплекс, который хранит в своих стенах историю родов Огинских, Монюшко и многих других славных фамилий. На сем сайте, словно на берестяном свитке, поведаем мы о былом величии, архитектурных диковинах и легендах, коими окутана сия благодатная земля.</span>
+    </div>
+
+    <!-- первая сетка: ключевые сведения -->
+    <div class="grid-2">
+        <div class="chronicle-card">
+            <div class="card-title">📜 Летопись Дукоры</div>
+            <div class="card-text">
+                Первое упоминание о Дукоре встречается в письменах XVI столетия. Земли эти входили в состав Минского воеводства Великого княжества Литовского. В XVIII веке Дукора переходит во владение знаменитого рода Огинских, а затем &mdash; к графам Монюшко. Усадебный дом, возведённый в классицистическом стиле с элементами барокко, был сердцем маентака. Вокруг него разбили парк с прудами, аллеями и оранжереями. Ныне Дукора — место притяжения ценителей старины и тех, кто ищет вдохновения в древних мурах.
+            </div>
+        </div>
+        <div class="chronicle-card">
+            <div class="card-title">🏛️ Архитектура маентака</div>
+            <div class="card-text">
+                Главный усадебный дом (к сожалению, до наших дней сохранился не в полном объёме, но восстанавливается по древним чертежам) поражал своим изяществом. Колонны, мезонины, лепнина &mdash; всё дышало вельможным духом. Парковый павильон, ледник, каретный сарай и хозяйственные постройки образовывали гармоничный ансамбль. Особого внимания заслуживает парк в пейзажном английском стиле с липовыми и кленовыми аллеями, где и поныне гуляют ветры прошлого.
+            </div>
+        </div>
+    </div>
+
+    <!-- разделитель с орнаментом -->
+    <div class="ornament">Ꙝ  ꙝ  Ꙝ  ꙝ</div>
+
+    <!-- Галерея символических образов -->
+    <div class="card-title" style="margin-top: 0;">🌾 Образы древнего поместья</div>
+    <div class="gallery">
+        <div class="gallery-item"><i>🏰</i> Усадебный дом<br>(реконструкция)</div>
+        <div class="gallery-item"><i>🌳</i> Липовая аллея<br>XIX век</div>
+        <div class="gallery-item"><i>🕊️</i> Голубятня<br>маентака</div>
+        <div class="gallery-item"><i>⛲</i> Каскад прудов</div>
+        <div class="gallery-item"><i>📖</i> Родовая<br>библиотека</div>
+        <div class="gallery-item"><i>⚜️</i> Герб Огинских</div>
+    </div>
+
+    <!-- Хронология в виде таблицы-свода -->
+    <div class="chronicle-card" style="background: #faf2e3;">
+        <div class="card-title">⏳ Хроника событий: от древности до возрождения</div>
+        <table class="timeline-table">
+            <thead>
+                <tr><th>Век / Год</th><th>Событие</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>XV век</td><td>Первые письменные упоминания о селе Дукора, владение князей Друцких-Горских.</td></tr>
+                <tr><td>1750-е</td><td>Переход имения к роду Огинских, начало строительства каменной усадьбы.</td></tr>
+                <tr><td>1808 г.</td><td>Дукора переходит во владение Станислава Монюшко — отца знаменитого композитора.</td></tr>
+                <tr><td>XIX век</td><td>Расцвет маентака: возведение оранжерей, разбивка ландшафтного парка, развитие фольварка.</td></tr>
+                <tr><td>1917–1920</td><td>Революционные потрясения: усадьба национализирована, ценности расхищены.</td></tr>
+                <tr><td>1990–2020</td><td>Начало исследований и реставрации парка, общественные инициативы по восстановлению Дукорского маентака.</td></tr>
+                <tr><td>Наши дни</td><td>Дукора — историко-культурный заповедник, проводятся фестивали старинной музыки и рыцарские турниры.</td></tr>
+            </tbody>
+        </table>
+        <div style="text-align: right; margin-top: 10px;">
+            <span class="button-rus" id="readMoreBtn">📖 Читать полный летописец</span>
+        </div>
+    </div>
+
+    <!-- Легенды и сказания -->
+    <div class="quote">
+        «Сказывают старожилы, что под старым дубом в парке Дукоры сокрыт клад рода Огинских, и при лунном свете можно узреть тень графини, бредущей к пруду… А ещё звон невидимого клавесина доносится поутру из тех мест, где прежде был музыкальный салон.»
+    </div>
+
+    <!-- вторая сетка: природа и маентак сегодня -->
+    <div class="grid-2">
+        <div class="chronicle-card">
+            <div class="card-title">🌿 Парк и водная гладь</div>
+            <div class="card-text">
+                <ul class="star-list">
+                    <li>Система из трёх прудов, соединённых протоками, создает неповторимый микроклимат.</li>
+                    <li>Вековые дубы, липы и клёны помнят шаги вельможных особ. Некоторые деревья-исполины признаны ботаническими памятниками.</li>
+                    <li>На островке, образованном рукотворным каналом, некогда стояла летняя ротонда для чаепитий.</li>
+                    <li>Парк украшают каменные вазы и фрагменты старинной ограды с геральдическими символами.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="chronicle-card">
+            <div class="card-title">🕯️ Возрождение памяти</div>
+            <div class="card-text">
+                В наши дни усилиями энтузиастов и волонтёров ведутся работы по восстановлению Дукорского маентака. Проводятся экскурсии «Тропою предков», воссоздаются интерьеры по гравюрам XVIII-XIX столетий. Ежегодно здесь проходит праздник «Дукорскі кірмаш» с ремесленными рядами, конными состязаниями и выступлениями фольклорных ансамблей. Дукора становится местом, где древние камни оживают, наполняясь новым смыслом.
+                <div style="margin-top: 1rem;"><span class="button-rus" id="visitBtn">🧭 Спланировать путешествие</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уникальные детали маентака -->
+    <div style="background: #e9ddcd; border-radius: 48px 16px 48px 16px; padding: 1.5rem; margin: 2rem 0;">
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+            <div style="flex:1">
+                <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Ꙭ Интересные особенности</h3>
+                <ul class="star-list" style="margin-top: 0.5rem;">
+                    <li><strong>Подземный ход</strong> — по легендам, соединял усадьбу с дальним флигелем и церковью.</li>
+                    <li><strong>Уникальная коллекция фарфора</strong> — была вывезена, но отдельные предметы ныне возвращены в музей.</li>
+                    <li><strong>«Дуб Монюшко»</strong> — дерево, под которым, по преданию, отдыхал отец Станислава Монюшко, композитор.</li>
+                    <li><strong>Часовня-усыпальница</strong> — не сохранилась, но фундамент найден археологами.</li>
+                </ul>
+            </div>
+            <div style="font-size: 4rem; background: #fff3e2; padding: 0.8rem; border-radius: 70px; min-width: 120px; text-align: center; box-shadow: inset 0 0 0 1px #f1e2ce;">
+                🏺<br>Ꙭ
+            </div>
+        </div>
+    </div>
+
+    <!-- Символический свиток-цитата -->
+    <div class="ornament">⸙  ✦  ⸙  ✦  ⸙</div>
+    <div style="text-align: center; font-family: monospace; font-size: 0.9rem; color: #846b4a; letter-spacing: 1.5px;">
+        «Хто мінуўшчыну шануе, той будучыню будуе» — старажытны наказ.
+    </div>
+
+    <!-- Футер с информацией о создании в древнерусском стиле -->
+    <footer>
+        <div>📜 Лѣтопись сію составили радетели Дукорского краю • По мотивам древнерусских свитков и хроник Великого княжества Литовского • Ань 2025 • Дукора, маентак.</div>
+        <div style="margin-top: 0.6rem;">🌿 Все изображения и символы отражают исторический дух. Приезжайте в Дукору — прикоснитесь к живой древности.</div>
+    </footer>
+</div>
+
+<!-- небольшой скрипт для интерактивности, имитирующий действия как древние сказания -->
+<script>
+    (function() {
+        // кнопка "Читать полный летописец" — выводим модальное сообщение в стиле всплывающей грамоты
+        const readBtn = document.getElementById('readMoreBtn');
+        if (readBtn) {
+            readBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // создаём элемент в стиле древней берестяной грамоты
+                let parchment = document.createElement('div');
+                parchment.innerHTML = `
+                    <div style="background: #fff6e8; border-radius: 24px 12px 24px 12px; padding: 1.5rem; max-width: 500px; margin: 0 auto; box-shadow: 0 20px 30px rgba(0,0,0,0.2); border: 1px solid #dbbc97;">
+                        <h3 style="color:#6a3e1f; margin-bottom: 0.5rem;">📜 Летопись Дукоры пространная</h3>
+                        <p style="font-size:0.95rem; line-height:1.4;">В старых хрониках Минского воеводства говорится, что Дукора славилась своими мельницами, конными заводами и обширными угодьями. Маентак был центром культурной жизни: здесь играли оркестры, устраивали балы и литературные вечера. После второго раздела Речи Посполитой усадьба пережила упадок, но дух её не угас. В 2010-х годах началась масштабная реставрация парка и руин, а общество "Спадчына" восстановило историческую аллею. Ныне каждый гость может увидеть фрагменты былого великолепия и услышать старинные легенды прямо от смотрителей.</p>
+                        <div style="text-align: right; margin-top: 1rem;"><button id="closeParchment" style="background:#dbba92; border:none; padding:5px 15px; border-radius:30px; cursor:pointer;">Закрыть свиток</button></div>
+                    </div>
+                `;
+                parchment.style.position = 'fixed';
+                parchment.style.top = '0';
+                parchment.style.left = '0';
+                parchment.style.width = '100%';
+                parchment.style.height = '100%';
+                parchment.style.backgroundColor = 'rgba(0,0,0,0.5)';
+                parchment.style.display = 'flex';
+                parchment.style.alignItems = 'center';
+                parchment.style.justifyContent = 'center';
+                parchment.style.zIndex = '1000';
+                parchment.style.backdropFilter = 'blur(2px)';
+                document.body.appendChild(parchment);
+                document.getElementById('closeParchment').addEventListener('click', function() {
+                    parchment.remove();
+                });
+                parchment.addEventListener('click', function(e) {
+                    if(e.target === parchment) parchment.remove();
+                });
+            });
+        }
+
+        // кнопка "спланировать путешествие" - показать подсказку с историческим контекстом
+        const visitBtn = document.getElementById('visitBtn');
+        if(visitBtn) {
+            visitBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert("🌾 Благословен путь в Дукору!\n\nМаентак расположен в Пуховичском районе, близ города Марьина Горка. Ныне там доступны экскурсии по парку, лекции об истории усадьбы и временные выставки. Лучшее время для посещения — тёплый сезон, когда цветут липовые аллеи и проводятся фольклорные праздники. Советуем заглянуть в местный краеведческий музей — там хранятся подлинные предметы быта шляхты.\n\nАдрес: Минская область, аг. Дукора, усадебный парк.");
+            });
+        }
+
+        // добавим немного духа древности при наведении на карточки
+        const cards = document.querySelectorAll('.chronicle-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'all 0.2s';
+            });
+        });
+        
+        // дополнительный эффект: при клике на gallery-item показывается "летописная заметка"
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach((item, idx) => {
+            item.style.cursor = 'pointer';
+            const notes = [
+                "Дворянская усадьба имела два этажа, фасад украшал портик с шестью колоннами.",
+                "Липовая аллея насчитывала более сотни вековых лип, некоторые дожили до наших дней.",
+                "Голубятня маентака была не только хозяйственной постройкой, но и символом достатка.",
+                "Каскад прудов питался родниковой водой, и в XVIII веке там разводили карпов и форель.",
+                "Библиотека Огинских содержала редкие книги на латыни, польском и русском языках.",
+                "Герб Огинских «Брама» изображал башню с воротами — символ несокрушимости рода."
+            ];
+            item.addEventListener('click', () => {
+                alert(`📜 Из хроники маентака:\n${notes[idx % notes.length]}`);
+            });
+        });
+    })();
+</script>
+</body>
+</html>
